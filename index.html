@@ -44,7 +44,7 @@ footer p{margin:0 0 4px}
 .movie{display:grid;gap:16px;margin:32px 0 0}
 .movie p{margin:0;color:var(--mute);font-size:14px}
 .movie a{display:inline-block;padding:10px 0}
-.movie video{display:block;width:250px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:10px;background:#E8DDC8}
+.movie video{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:10px;background:#E8DDC8}
 /* 年表・文献：系図の次の入口。枠は細く、字は系図より一段小さく。PCは横に2つ */
 .doors{display:grid;gap:10px;margin-top:16px}
 .door2{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
@@ -54,6 +54,7 @@ footer p{margin:0 0 4px}
 .door{grid-template-columns:1fr 300px;align-items:center;gap:24px;padding:22px 26px}
 .doors{grid-template-columns:1fr 1fr;gap:14px}
 .movie{grid-template-columns:1fr 300px;gap:24px;align-items:center;padding:0 26px}
+.movie video{width:250px}
 }
 /* 題字：入口のページだけ大きく */
 header{padding:44px 0 12px}
@@ -114,7 +115,7 @@ h1{font-size:34px}
   <p class="lead"><i>酒米の品種がどう生まれたかを、</i><i>系図・年表・文献でたどれます。</i></p>
 </header>
 
-<a class="door" href="https://y-kanno-sakenote.github.io/sakamai-keizu/"><div><b><i>酒米系統データベースを</i><i>開く →</i></b><span><i>親と子、</i><i>全体の木、</i><i>県ごとの検査数量、品種の一覧</i></span></div>
+<a class="door" href="https://y-kanno-sakenote.github.io/sakamai-keizu/"><div><b><i>酒米系統データベースを</i><i>開く →</i></b><span><i>親と子、</i><i>系統樹、</i><i>県ごとの検査数量、品種の一覧</i></span></div>
 <svg class="mini" viewBox="0 0 300 196" role="img" aria-label="系図の見本。山田錦は母が山田穂、父が短稈渡船。子に金紋錦、夢山水、越淡麗がある"><g fill="none" stroke-width="1.6"><path d="M78 39V59H142V76" stroke="#B8432F"/><path d="M222 39V59H158V76" stroke="#2F4C7A"/><path d="M150 122V139M48 156V139H252V156M150 139V156" stroke="#A9A08F"/></g><text x="89" y="53" font-size="12" style="fill:#B8432F;text-anchor:start">母</text><text x="211" y="53" font-size="12" style="fill:#2F4C7A;text-anchor:end">父</text><rect x="26" y="1" width="104" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="78" y="18" font-size="14" font-weight="600" class="n">山田穂</text><text x="78" y="32" font-size="13" class="y">1877</text><rect x="170" y="1" width="104" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="222" y="25" font-size="14" font-weight="600" class="n">短稈渡船</text><rect x="88" y="76" width="124" height="46" rx="6" fill="#F7F3EA" stroke="#A8781E" stroke-width="2"/><text x="150" y="97" font-size="17" font-weight="600" class="n">山田錦</text><text x="150" y="111" font-size="13" class="y">1936</text><rect x="2" y="156" width="92" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="48" y="173" font-size="14" font-weight="600" class="n">金紋錦</text><text x="48" y="187" font-size="13" class="y">1964</text><rect x="104" y="156" width="92" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="150" y="173" font-size="14" font-weight="600" class="n">夢山水</text><text x="150" y="187" font-size="13" class="y">1997</text><rect x="206" y="156" width="92" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="252" y="173" font-size="14" font-weight="600" class="n">越淡麗</text><text x="252" y="187" font-size="13" class="y">2004</text></svg></a>
 <div class="doors">
 <a class="door2" href="nenpyo.html"><b>育種の年表を開く →</b><span>508件・10年ごと</span></a>
