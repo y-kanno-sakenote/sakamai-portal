@@ -2,9 +2,9 @@
 
 酒米（酒造好適米）の品種がどう生まれたかを、系図・年表・文献でたどる入口のページです。
 
-見る: https://y-kanno-sakenote.github.io/sakamai-portal/
+見る: https://sakamai.sakenote.net/
 
-- 系図：酒米系統データベース（https://y-kanno-sakenote.github.io/sakamai-keizu/）への入口と、使い方の動画（30秒・音なし）
+- 系図：酒米系統データベース（https://sakamai.sakenote.net/keizu/）への入口と、使い方の動画（30秒・音なし）
 - 年表：系図に載せている品種・系統のうち、年がわかる508件を10年ごとに並べたもの
 - 文献：育種の文献を県ごと・総論で案内
 
