@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酒米ポータル</title>
+<style>
+/* ── 共通（index・nenpyo・bunken の3ページで同じ。直すときは3つとも） ── */
+:root{--bg:#F7F3EA;--band:#EFE9DC;--ink:#2A2724;--ine:#A8781E;--mute:#6B655C;--line:#DDD5C6;--dad:#2F4C7A;
+--mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.wrap.top{padding-bottom:36px}
+/* 節は区切り線でなく帯で分ける（帯は端まで・中身の幅は .wrap のまま） */
+.band{padding:36px 0}
+.band.alt{background:var(--band)}
+header{padding:28px 0 8px}
+h1{margin:0;font-family:var(--mincho);font-size:24px;font-weight:600;letter-spacing:.08em}
+.lead{color:var(--mute);margin:6px 0 0}
+h2{font-family:var(--mincho);font-size:19px;font-weight:600;margin:0 0 8px}
+h3{font-family:var(--mincho);font-size:16px;font-weight:600;margin:20px 0 4px}
+a{color:var(--dad);text-decoration-thickness:1px;text-underline-offset:3px}
+.sub{font-size:14px;margin:0}
+small{color:var(--mute)}
+cite{display:block;margin-top:2px;font-style:normal;font-size:13px;color:var(--mute)}
+p.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+footer{font-size:13px;color:var(--mute)}
+footer.band{padding:24px 0 48px}
+footer p{margin:0 0 4px}
+/* ── このページだけ ── */
+:root{--ine2:#80590F;--line2:#D3C9B4}
+/* 系図の入口：左に言葉、右に系図の見本（スマホは縦に積む） */
+.door{display:grid;gap:14px;margin:20px 0 0;padding:20px 16px;border:2px solid var(--ine);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
+.door b{display:block;font-family:var(--mincho);font-size:20px}
+.door span{color:var(--mute);font-size:14px}
+.lead i,.door i{font-style:normal;display:inline-block}
+.mini{display:block;width:100%;max-width:300px;margin:0 auto;height:auto}
+.mini text{text-anchor:middle;fill:var(--ink)}
+.mini .n{font-family:var(--mincho)}
+.mini .y{fill:var(--mute)}
+/* 使い方の動画：押すまで読み込まない */
+.movie{display:grid;gap:16px;margin:32px 0 0}
+.movie p{margin:0;color:var(--mute);font-size:14px}
+.movie a{display:inline-block;padding:10px 0}
+.movie video{display:block;width:250px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:10px;background:#E8DDC8}
+/* 年表・文献：系図の次の入口。枠は細く、字は系図より一段小さく。PCは横に2つ */
+.doors{display:grid;gap:10px;margin-top:16px}
+.door2{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
+.door2 b{display:block;font-family:var(--mincho);font-size:17px}
+.door2 span{color:var(--mute);font-size:13px}
+@media(min-width:640px){
+.door{grid-template-columns:1fr 300px;align-items:center;gap:24px;padding:22px 26px}
+.doors{grid-template-columns:1fr 1fr;gap:14px}
+.movie{grid-template-columns:1fr 300px;gap:24px;align-items:center;padding:0 26px}
+}
+/* 題字：入口のページだけ大きく */
+header{padding:44px 0 12px}
+h1{font-size:30px}
+/* 酒米とは：定義を1文だけ大きく置き、残りは「見出し｜文」。出典は最後に1つにまとめて畳む */
+.toha{padding-top:16px;padding-bottom:12px}
+.toha h2{font-size:15px;letter-spacing:.06em;color:var(--ine2)}
+.def{display:grid;gap:16px;margin:0 0 28px}
+.def p{margin:0}
+.def b{display:block;font-family:var(--mincho);font-size:20px;font-weight:600;line-height:1.75}
+.def i{font-style:normal;white-space:nowrap}
+.def span{display:block;margin-top:8px;color:var(--mute)}
+.grain{display:block;width:170px;height:auto;margin:0 auto}
+.grain text{font-family:var(--mincho);fill:var(--ink)}
+.points{margin:0}
+.points>div{padding:18px 0;border-top:1px solid var(--line2)}
+.points dt{font-family:var(--mincho);font-size:16px;font-weight:600}
+.points dd{margin:4px 0 0;line-height:1.85}
+.toha details{border-top:1px solid var(--line2)}
+.toha summary{display:list-item;padding:12px 0;width:max-content;font-size:13px;color:var(--mute);cursor:pointer}
+.toha summary:focus-visible{outline:2px solid var(--dad);outline-offset:2px;border-radius:2px}
+.refs{margin:0 0 8px;font-size:13px}
+.refs dt{font-weight:600;margin-top:10px}
+.refs dd{margin:0}
+/* 資料と案内：帯を重ねず、細い線と「見出し｜中身」の2列で静かに並べる */
+.info{padding-top:12px;padding-bottom:24px}
+.info section{padding:32px 0;border-top:1px solid var(--line)}
+.info section:first-child{border-top:0}
+.info h2{font-size:16px}
+.info p{margin:0 0 10px}
+.info p.note{margin:8px 0 0}
+.info section>div>:last-child{margin-bottom:0}
+.info h3{margin:18px 0 6px;font-size:15px}
+ul.ext{list-style:none;margin:0;padding:0}
+ul.ext li{padding:0 0 14px}
+ul.ext li:last-child{padding-bottom:0}
+ul.ext span{display:block;font-size:13px;color:var(--mute)}
+p.cite{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0;overflow-wrap:anywhere}
+@media(min-width:640px){
+header{padding:60px 0 16px}
+h1{font-size:34px}
+.toha{padding-top:24px;padding-bottom:20px}
+.def{grid-template-columns:1fr 180px;gap:40px;align-items:center;margin-bottom:36px}
+.def b{font-size:23px}
+.grain{width:180px}
+.points>div,.info section{display:grid;grid-template-columns:152px 1fr;gap:0 26px}
+.points dt{line-height:1.75}
+.points dd{margin:0}
+.refs{display:grid;grid-template-columns:152px 1fr;gap:10px 26px}
+.refs dt{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap top">
+<header>
+  <h1>酒米ポータル</h1>
+  <p class="lead"><i>酒米の品種がどう生まれたかを、</i><i>系図・年表・文献でたどれます。</i></p>
+</header>
+
+<a class="door" href="https://y-kanno-sakenote.github.io/sakamai-keizu/"><div><b><i>酒米系統データベースを</i><i>開く →</i></b><span><i>親と子、</i><i>全体の木、</i><i>県ごとの検査数量、品種の一覧</i></span></div>
+<svg class="mini" viewBox="0 0 300 196" role="img" aria-label="系図の見本。山田錦は母が山田穂、父が短稈渡船。子に金紋錦、夢山水、越淡麗がある"><g fill="none" stroke-width="1.6"><path d="M78 39V59H142V76" stroke="#B8432F"/><path d="M222 39V59H158V76" stroke="#2F4C7A"/><path d="M150 122V139M48 156V139H252V156M150 139V156" stroke="#A9A08F"/></g><text x="89" y="53" font-size="12" style="fill:#B8432F;text-anchor:start">母</text><text x="211" y="53" font-size="12" style="fill:#2F4C7A;text-anchor:end">父</text><rect x="26" y="1" width="104" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="78" y="18" font-size="14" font-weight="600" class="n">山田穂</text><text x="78" y="32" font-size="13" class="y">1877</text><rect x="170" y="1" width="104" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="222" y="25" font-size="14" font-weight="600" class="n">短稈渡船</text><rect x="88" y="76" width="124" height="46" rx="6" fill="#F7F3EA" stroke="#A8781E" stroke-width="2"/><text x="150" y="97" font-size="17" font-weight="600" class="n">山田錦</text><text x="150" y="111" font-size="13" class="y">1936</text><rect x="2" y="156" width="92" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="48" y="173" font-size="14" font-weight="600" class="n">金紋錦</text><text x="48" y="187" font-size="13" class="y">1964</text><rect x="104" y="156" width="92" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="150" y="173" font-size="14" font-weight="600" class="n">夢山水</text><text x="150" y="187" font-size="13" class="y">1997</text><rect x="206" y="156" width="92" height="38" rx="6" fill="#F7F3EA" stroke="#DDD5C6" stroke-width="1"/><text x="252" y="173" font-size="14" font-weight="600" class="n">越淡麗</text><text x="252" y="187" font-size="13" class="y">2004</text></svg></a>
+<div class="doors">
+<a class="door2" href="nenpyo.html"><b>育種の年表を開く →</b><span>508件・10年ごと</span></a>
+<a class="door2" href="bunken.html"><b>育種の文献を開く →</b><span>22本・県ごと／総論</span></a>
+</div>
+<section class="movie">
+<div><h2>系統データベースの使い方</h2>
+<p>品種を探して、系図・系統樹・県ごとの検査数量を見るまでの30秒です。音は出ません。</p>
+<p><a href="https://y-kanno-sakenote.github.io/sakamai-keizu/#%E4%BD%BF%E3%81%84%E6%96%B9">使い方を文字で読む</a></p></div>
+<video controls playsinline muted preload="none" width="720" height="1280" poster="tsukaikata.jpg" src="tsukaikata.mp4" aria-label="酒米系統データベースの使い方（30秒・音なし・字幕つき）"></video>
+</section>
+</div>
+
+<section class="band alt"><div class="wrap toha">
+<h2>酒米（酒造好適米）とは</h2>
+<div class="def"><p><b>国が「醸造用玄米」として品種と産地を指定した米を、酒造業界では<i>酒造好適米</i>と呼ぶ。</b><span>2021年6月時点で、45道府県の122品種がある。</span></p><svg class="grain" viewBox="0 0 180 112" role="img" aria-label="玄米の模式図。粒の中心の白く濁った部分が心白"><defs><filter id="sp" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g transform="rotate(-9 88 68)"><path d="M12 66C16 46 52 32 94 32C136 32 166 46 167 67C168 88 132 103 90 103C62 103 40 98 28 90C18 84 11 76 12 66Z" fill="#E6D2A2" stroke="#A8894C" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 66C11 76 18 84 28 90C34 93 40 95.5 46 97.5C47 84 32 70 12 66Z" fill="#F3E8CC" stroke="#A8894C" stroke-width="1.1" stroke-linejoin="round"/><path d="M66 70C74 61 88 59 102 60C116 61 126 65 130 70C124 78 110 82 96 82C82 82 71 78 66 70Z" fill="#fff" filter="url(#sp)"/></g><path d="M100 66V12H112" fill="none" stroke="#6B655C" stroke-width="1"/><circle cx="100" cy="66" r="1.8" fill="#6B655C"/><text x="117" y="17" font-size="14">心白</text></svg></div>
+<dl class="points"><div><dt>酒造りに向く性質</dt><dd>一般に粒が大きく心白があり、水を吸いやすく、麹菌がよく食い込み、もろみで溶けやすいとされる。食用米よりたんぱく質が少ないと報告され、たんぱく質と脂質が少ないことも条件に挙げられてきた。</dd></div><div><dt>心白</dt><dd>粒の中心でデンプンの粒が粗く詰まり、光が乱反射して白く濁って見える部分。2004年の論文では、品種をつくるときの指標の一つだが、どんな心白がよいかの明確な基準は定まっていないとされていた。</dd></div><div><dt>育てにくさ</dt><dd>背丈が高く、台風の時期に倒れやすいとされる。収量が少ないわりに、栽培コストも高くつく。一方で、山田錦の酒造りへの向きを保ちながら背丈を低くし、倒れにくくした千本錦のような品種も育てられている。</dd></div></dl>
+<details><summary>出典</summary><dl class="refs"><dt>どんな米か</dt><dd><cite>日本醸造協会『増補改訂最新酒造講本』（増補改訂新版5刷、2023） p.53</cite><cite>国税庁『「日本の伝統的なこうじ菌を使った酒造り」調査報告』（2021）p.43</cite></dd><dt>酒造りに向く性質</dt><dd><cite>日本醸造協会『増補改訂最新酒造講本』（増補改訂新版5刷、2023） p.54</cite><cite>日本醸造協会誌 99(2) 2004 pp.134-144 荒巻 功ほか<a href="https://www.jstage.jst.go.jp/article/jbrewsocjapan1988/99/2/99_2_134/_article/-char/ja" rel="noopener">「心白を持つ胚乳変異体米の構造観察と酒造適性分析 (第1報)」</a> p.135</cite><cite>日本醸造協会誌 94(1) 1999 pp.47-56 編集部（講演者 荒巻功）<a href="https://www.jstage.jst.go.jp/article/jbrewsocjapan1988/94/1/94_1_47/_article/-char/ja" rel="noopener">「第34回国税庁醸造研究所講演会要旨」</a> p.47</cite></dd><dt>心白</dt><dd><cite>日本醸造協会誌 94(1) 1999 pp.47-56 編集部（講演者 荒巻功）<a href="https://www.jstage.jst.go.jp/article/jbrewsocjapan1988/94/1/94_1_47/_article/-char/ja" rel="noopener">「第34回国税庁醸造研究所講演会要旨」</a> p.47</cite><cite>日本醸造協会誌 99(2) 2004 pp.134-144 荒巻 功ほか<a href="https://www.jstage.jst.go.jp/article/jbrewsocjapan1988/99/2/99_2_134/_article/-char/ja" rel="noopener">「心白を持つ胚乳変異体米の構造観察と酒造適性分析 (第1報)」</a> p.135</cite></dd><dt>育てにくさ</dt><dd><cite>日本酒サービス研究会・酒匠研究会連合会（SSI）『日本酒の基』（四版、2021）p.26</cite><cite>日本醸造協会誌 95(6) 2000 pp.465-471 大土井 律之 ほか<a href="https://www.jstage.jst.go.jp/article/jbrewsocjapan1988/95/6/95_6_465/_article/-char/ja" rel="noopener">「酒造好適米新品種「千本錦」の醸造特性」</a> p.471</cite></dd></dl></details>
+</div></section>
+
+<div class="wrap info">
+<section>
+<h2>系図の出典</h2>
+<div>
+<p>系図の主な出典は、副島顕子『酒米ハンドブック 改訂版』（文一総合出版、2017）です。親子の一部は農研機構の系譜情報データベース、年は本に無いものを農研機構イネ品種データベース（命名年・配付開始年）や県の資料などで補っています（<a href="nenpyo.html">年表</a>では印で区別）。</p>
+</div></section>
+
+<section>
+<h2>外部の資料</h2>
+<div>
+<ul class="ext">
+<li><a href="https://ineweb.dna.naro.go.jp/" rel="noopener">農研機構 イネ品種データベース</a><span>品種ごとの命名年・配付開始年・育成地など。年表の「命名」「配付」の出典</span></li>
+<li><a href="https://pedigree.db.naro.go.jp/" rel="noopener">農研機構 Pedigree Finder</a><span>品種・系統の系譜。系図の親子の一部の出典（利用には登録が必要）</span></li>
+<li><a href="https://www.maff.go.jp/j/seisan/syoryu/kensa/kome/" rel="noopener">農林水産省 米穀の農産物検査結果</a><span>醸造用玄米の銘柄別検査数量。年表の太字と、系図の地図の出典</span></li>
+<li><a href="https://www.hinshu2.maff.go.jp/" rel="noopener">農林水産省 品種登録ホームページ</a><span>登録された品種の検索（「品種登録データ検索」）</span></li>
+<li><a href="https://www.jstage.jst.go.jp/browse/jbrewsocjapan/-char/ja" rel="noopener">J-STAGE 日本醸造協会誌</a><span>文献のページで案内している記事の掲載誌</span></li>
+</ul>
+</div></section>
+
+<section>
+<h2>このサイトについて</h2>
+<div>
+<p>合同会社サケノテが作っています。事実は教科書・日本醸造協会誌などから引き、出典と頁を添えています。本の文章や図は写していません。</p>
+<p>更新：2026-12-22（系図データ：2026-12-22 時点）<br>問い合わせ：<a href="mailto:info@sakenote.net">info@sakenote.net</a></p>
+<h3>引用のしかた</h3>
+<p class="cite">合同会社サケノテ「酒米系統データベース」（データ 2026-12-22 時点）https://y-kanno-sakenote.github.io/sakamai-keizu/（閲覧日）</p>
+<p class="note">このページや年表・文献のページを引くときも、同じ形でページの名前とURLを書いてください。</p>
+</div></section>
+</div>
+</body>
+</html>
